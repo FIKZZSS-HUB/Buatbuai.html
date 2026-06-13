@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Untuk Bu AI — Guruku Tercinta</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --rose:    #D4507A;
+      --gold:    #E8B84B;
+      --cream:   #FDF6EC;
+      --ink:     #1A1A2E;
+      --mauve:   #8B5E83;
+      --sage:    #6B9E82;
+      --blush:   #F5D0DE;
+      --deep:    #2D1B4E;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--deep);
+      font-family: 'DM Sans', sans-serif;
+      color: var(--cream);
+      overflow-x: hidden;
+    }
+
+    /* ── STARS CANVAS ── */
+    #stars-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* ── FLOATING PARTICLES ── */
+    .particle {
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 1;
+      animation: floatUp linear infinite;
+      opacity: 0;
+    }
+    @keyframes floatUp {
+      0%   { transform: translateY(100vh) scale(0); opacity: 0; }
+      10%  { opacity: 0.8; }
+      90%  { opacity: 0.4; }
+      100% { transform: translateY(-20vh) scale(1.2); opacity: 0; }
+    }
+
+    /* ── CURSOR GLOW ── */
+    .cursor-glow {
+      position: fixed;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(212,80,122,0.12) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 2;
+      transform: translate(-50%,-50%);
+      transition: opacity 0.3s;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      z-index: 10;
+      overflow: hidden;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--rose), var(--mauve));
+      color: white;
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 0.45rem 1.4rem;
+      border-radius: 99px;
+      margin-bottom: 2rem;
+      animation: fadeSlideDown 1s ease both;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.5rem, 10vw, 8rem);
+      font-weight: 900;
+      line-height: 1;
+      background: linear-gradient(135deg, #fff 30%, var(--gold) 60%, var(--rose) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: fadeSlideDown 1.1s 0.2s ease both;
+      filter: drop-shadow(0 0 40px rgba(212,80,122,0.4));
+    }
+
+    .hero-sub {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1.3rem, 3.5vw, 2.2rem);
+      color: var(--gold);
+      margin-top: 0.8rem;
+      animation: fadeSlideDown 1.1s 0.4s ease both;
+    }
+
+    .hero-desc {
+      max-width: 600px;
+      margin: 1.8rem auto 0;
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: rgba(253,246,236,0.75);
+      animation: fadeSlideDown 1.1s 0.6s ease both;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      color: rgba(255,255,255,0.4);
+      animation: bounceY 2s ease-in-out infinite, fadeSlideDown 1.1s 1.2s ease both;
+    }
+    .scroll-hint svg { width: 20px; opacity: 0.5; }
+
+    @keyframes bounceY {
+      0%,100% { transform: translateX(-50%) translateY(0); }
+      50%      { transform: translateX(-50%) translateY(8px); }
+    }
+
+    @keyframes fadeSlideDown {
+      from { opacity: 0; transform: translateY(-24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 1rem 0;
+    }
+    .divider svg { width: 100%; max-width: 800px; opacity: 0.2; }
+
+    /* ── SECTION WRAPPER ── */
+    .section {
+      position: relative;
+      z-index: 10;
+      padding: 5rem 1.5rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .section-eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 0.8rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 3rem;
+    }
+
+    /* ── QUOTE CARDS ── */
+    .quotes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .quote-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 20px;
+      padding: 2rem;
+      cursor: default;
+      transition: transform 0.3s, box-shadow 0.3s, background 0.3s, border-color 0.3s;
+      opacity: 0;
+      transform: translateY(30px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .quote-card::before {
+      content: '"';
+      position: absolute;
+      top: -0.5rem;
+      left: 1.2rem;
+      font-family: 'Playfair Display', serif;
+      font-size: 7rem;
+      line-height: 1;
+      color: var(--rose);
+      opacity: 0.12;
+      pointer-events: none;
+    }
+
+    .quote-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      background: rgba(212,80,122,0.08);
+      border-color: rgba(212,80,122,0.3);
+      box-shadow: 0 20px 60px rgba(212,80,122,0.2);
+    }
+
+    .quote-card.visible {
+      animation: cardIn 0.7s ease forwards;
+    }
+    @keyframes cardIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .quote-icon {
+      font-size: 1.6rem;
+      margin-bottom: 1rem;
+    }
+
+    .quote-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-style: italic;
+      line-height: 1.7;
+      color: var(--cream);
+      margin-bottom: 1rem;
+    }
+
+    .quote-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    /* ── BIG QUOTE ── */
+    .big-quote {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 5rem 2rem;
+      background: linear-gradient(135deg, rgba(212,80,122,0.12), rgba(139,94,131,0.12));
+      border-top: 1px solid rgba(255,255,255,0.06);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .big-quote p {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.4rem, 3.5vw, 2.4rem);
+      font-style: italic;
+      line-height: 1.6;
+      max-width: 750px;
+      margin: 0 auto 1.5rem;
+      color: var(--cream);
+    }
+
+    .big-quote cite {
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      color: var(--rose);
+      text-transform: uppercase;
+    }
+
+    /* ── LETTER ── */
+    .letter-box {
+      background: rgba(253,246,236,0.04);
+      border: 1px solid rgba(232,184,75,0.2);
+      border-radius: 24px;
+      padding: 3rem;
+      position: relative;
+    }
+
+    .letter-box::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 24px;
+      background: linear-gradient(135deg, transparent, rgba(232,184,75,0.04));
+      pointer-events: none;
+    }
+
+    .letter-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.08rem;
+      line-height: 2;
+      color: rgba(253,246,236,0.88);
+    }
+
+    .letter-text p { margin-bottom: 1.4rem; }
+
+    .letter-sign {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.6rem;
+      color: var(--gold);
+      margin-top: 2rem;
+    }
+
+    /* ── TRAITS ── */
+    .traits-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .trait-item {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 16px;
+      padding: 1.6rem 1.4rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      transition: background 0.3s, border-color 0.3s, transform 0.3s;
+      opacity: 0;
+      transform: translateX(-20px);
+    }
+    .trait-item.visible { animation: traitIn 0.6s ease forwards; }
+    @keyframes traitIn { to { opacity: 1; transform: translateX(0); } }
+
+    .trait-item:hover {
+      background: rgba(107,158,130,0.1);
+      border-color: rgba(107,158,130,0.3);
+      transform: translateX(6px);
+    }
+
+    .trait-emoji { font-size: 1.8rem; flex-shrink: 0; }
+    .trait-title { font-weight: 600; margin-bottom: 0.25rem; color: var(--cream); }
+    .trait-desc { font-size: 0.88rem; color: rgba(253,246,236,0.6); line-height: 1.5; }
+
+    /* ── POEM ── */
+    .poem-box {
+      background: linear-gradient(145deg, rgba(45,27,78,0.6), rgba(139,94,131,0.12));
+      border: 1px solid rgba(139,94,131,0.25);
+      border-radius: 24px;
+      padding: 3.5rem;
+      text-align: center;
+    }
+
+    .poem-line {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      line-height: 2.4;
+      color: rgba(253,246,236,0.9);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .poem-line.visible { opacity: 1; transform: translateY(0); }
+    .poem-line strong { color: var(--gold); }
+
+    /* ── INTERACTIVE WISH ── */
+    .wish-zone {
+      text-align: center;
+      position: relative;
+      z-index: 10;
+      padding: 5rem 1.5rem;
+    }
+
+    .wish-btn {
+      display: inline-block;
+      padding: 1rem 2.8rem;
+      border-radius: 99px;
+      background: linear-gradient(135deg, var(--rose), var(--mauve));
+      color: white;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 8px 40px rgba(212,80,122,0.35);
+      position: relative;
+      overflow: hidden;
+    }
+    .wish-btn::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(255,255,255,0);
+      transition: background 0.2s;
+    }
+    .wish-btn:hover { transform: translateY(-3px) scale(1.04); box-shadow: 0 16px 60px rgba(212,80,122,0.5); }
+    .wish-btn:active { transform: scale(0.97); }
+
+    .wish-display {
+      margin-top: 2rem;
+      min-height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .wish-text {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1.4rem, 4vw, 2.2rem);
+      color: var(--gold);
+      opacity: 0;
+      transform: scale(0.8);
+      transition: opacity 0.5s, transform 0.5s;
+      text-align: center;
+      max-width: 600px;
+    }
+    .wish-text.show { opacity: 1; transform: scale(1); }
+
+    /* ── FOOTER ── */
+    footer {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 4rem 1.5rem;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .footer-heart {
+      font-size: 2.5rem;
+      animation: heartbeat 1.4s ease-in-out infinite;
+    }
+    @keyframes heartbeat {
+      0%,100% { transform: scale(1); }
+      50%      { transform: scale(1.2); }
+    }
+
+    .footer-name {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.2rem;
+      color: var(--rose);
+      margin: 0.5rem 0;
+    }
+
+    .footer-small {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.3);
+      letter-spacing: 0.1em;
+    }
+
+    /* ── RIBBON ── */
+    .ribbon {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--rose), var(--gold), var(--mauve), var(--rose));
+      background-size: 200%;
+      animation: ribbonSlide 3s linear infinite;
+      z-index: 100;
+    }
+    @keyframes ribbonSlide {
+      from { background-position: 0%; }
+      to   { background-position: 200%; }
+    }
+
+    /* ── CONFETTI ── */
+    .confetti-piece {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      top: -10px;
+      opacity: 0;
+      z-index: 200;
+      animation: confettiFall linear forwards;
+      border-radius: 2px;
+    }
+    @keyframes confettiFall {
+      0%   { opacity: 1; transform: translateY(0) rotate(0deg); }
+      100% { opacity: 0; transform: translateY(110vh) rotate(720deg); }
+    }
+
+    /* ── GLOW ORBS ── */
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.12;
+      pointer-events: none;
+      z-index: 0;
+      animation: orbFloat ease-in-out infinite;
+    }
+    @keyframes orbFloat {
+      0%,100% { transform: translate(0,0); }
+      50%      { transform: translate(30px, -40px); }
+    }
+
+    /* ── PROGRESS BAR ── */
+    #progress-bar {
+      position: fixed;
+      top: 3px; left: 0;
+      height: 3px;
+      background: rgba(255,255,255,0.4);
+      z-index: 101;
+      transition: width 0.1s;
+    }
+
+    @media (max-width: 600px) {
+      .letter-box { padding: 2rem 1.4rem; }
+      .poem-box   { padding: 2rem 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="ribbon"></div>
+<div id="progress-bar"></div>
+<canvas id="stars-canvas"></canvas>
+<div class="cursor-glow" id="cursor-glow"></div>
+
+<!-- AMBIENT ORBS -->
+<div class="orb" style="width:500px;height:500px;background:var(--rose);top:10%;left:-10%;animation-duration:12s;"></div>
+<div class="orb" style="width:400px;height:400px;background:var(--mauve);bottom:20%;right:-8%;animation-duration:16s;animation-delay:-5s;"></div>
+<div class="orb" style="width:300px;height:300px;background:var(--gold);top:50%;left:40%;animation-duration:10s;animation-delay:-3s;"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">✦ Dengan Segenap Rasa Hormat & Cinta ✦</div>
+  <h1 class="hero-title">Bu AI</h1>
+  <p class="hero-sub">Sang Pelita dalam Kegelapan, Bintang di Langit Pendidikan</p>
+  <p class="hero-desc">
+    Sebuah persembahan kata-kata tulus dari hati yang pernah Beliau bentuk, 
+    kenangan yang tak lekang oleh waktu, dan rasa terima kasih yang tak terhingga 
+    untuk guru yang telah menerangi jalan Fikri.
+  </p>
+  <div class="scroll-hint">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    Gulir ke bawah
+  </div>
+</section>
+
+<!-- BIG QUOTE 1 -->
+<div class="big-quote">
+  <p>"Seorang guru bukan hanya seseorang yang mengajarkan ilmu — ia adalah seseorang yang menyentuh jiwa, 
+  menggerakkan hati, dan meninggalkan jejak tak terhapus di setiap sudut kehidupan muridnya."</p>
+  <cite>— Fikri, Muridmu Selamanya</cite>
+</div>
+
+<!-- QUOTES SECTION -->
+<div class="section">
+  <p class="section-eyebrow">✦ Kata-Kata dari Hati</p>
+  <h2 class="section-title">Apa yang Beliau Ajarkan<br/>Tak Akan Pernah Terlupakan</h2>
+
+  <div class="quotes-grid" id="quotes-grid">
+    <!-- Cards injected by JS -->
+  </div>
+</div>
+
+<!-- BIG QUOTE 2 -->
+<div class="big-quote">
+  <p>"Bu AI mengajarkan Fikri bahwa ilmu yang sejati bukan hanya tentang angka dan huruf, 
+  melainkan tentang keberanian untuk bermimpi, ketekunan untuk berjuang, 
+  dan kerendahan hati untuk terus belajar sepanjang hayat."</p>
+  <cite>— Fikri</cite>
+</div>
+
+<!-- SIFAT-SIFAT -->
+<div class="section">
+  <p class="section-eyebrow">✦ Sosok Luar Biasa</p>
+  <h2 class="section-title">Sifat-Sifat Mulia<br/>Bu AI yang Fikri Kagumi</h2>
+  <div class="traits-row" id="traits-row"></div>
+</div>
+
+<!-- SURAT -->
+<div class="section">
+  <p class="section-eyebrow">✦ Surat Cinta dari Murid</p>
+  <h2 class="section-title">Surat Terbuka<br/>Untuk Bu AI Tercinta</h2>
+  <div class="letter-box">
+    <div class="letter-text">
+      <p>Bu AI yang Fikri hormati dan Fikri kasihi,</p>
+
+      <p>Ada kata-kata yang terlalu besar untuk diucapkan secara langsung — terlalu dalam 
+      untuk sekadar disampaikan dalam percakapan biasa. Maka Fikri menulisnya di sini, 
+      dengan sepenuh hati, dengan segala kejujuran yang Fikri miliki.</p>
+
+      <p>Ibu datang ke dalam kehidupan Fikri bukan sekadar sebagai pengajar. Ibu hadir 
+      sebagai cahaya di saat Fikri kebingungan, sebagai tangan yang mengulur saat Fikri 
+      hampir menyerah, sebagai suara yang terus mengingatkan bahwa Fikri mampu — 
+      bahkan ketika Fikri sendiri tidak percaya pada diri Fikri.</p>
+
+      <p>Fikri masih ingat bagaimana Ibu selalu punya cara untuk membuat hal-hal yang 
+      rumit menjadi sederhana. Bagaimana Ibu tidak pernah menyerah pada seorang pun 
+      dari Fikri, meskipun Fikri sering kali membuat Ibu harus bekerja dua kali lipat lebih 
+      keras. Bagaimana senyum Ibu mampu memecah ketegangan ruang kelas yang paling 
+      sunyi sekalipun.</p>
+
+      <p>Ibu mengajarkan Fikri tentang disiplin, tetapi bukan dengan ketakutan — 
+      melainkan dengan keteladanan. Ibu menunjukkan kepada Fikri bahwa menjadi 
+      seorang yang berilmu artinya juga menjadi seorang yang rendah hati, 
+      yang terus tumbuh, yang tidak berhenti belajar bahkan dari hal-hal terkecil 
+      sekalipun.</p>
+
+      <p>Di setiap pencapaian yang Fikri raih, nama Ibu selalu ada di sana — 
+      bukan tertulis di piala atau sertifikat, tetapi terukir dalam cara Fikri 
+      berpikir, dalam cara Fikri bersikap, dalam nilai-nilai yang Fikri pegang teguh 
+      hingga hari ini.</p>
+
+      <p>Terima kasih, Bu AI. Terima kasih atas setiap menit yang Ibu habiskan 
+      untuk Fikri. Terima kasih atas setiap kata yang Ibu ucapkan dengan tulus. 
+      Terima kasih atas setiap doa yang diam-diam Ibu panjatkan untuk keberhasilan 
+      Fikri. Semua itu — tidak ada satupun yang Fikri lupakan.</p>
+
+      <p>Jika ada satu hal yang ingin Fikri sampaikan dengan paling sungguh-sungguh: 
+      <strong style="color:var(--gold)">keberadaan Ibu dalam hidup Fikri adalah salah satu 
+      anugerah terbesar yang pernah Fikri terima.</strong> Dan Fikri bersyukur setiap hari 
+      bahwa jalan hidup Fikri membawa Fikri ke ruang kelas Ibu.</p>
+
+      <p>Semoga Ibu selalu sehat, selalu bahagia, dan selalu tahu betapa besar 
+      dampak kebaikan Ibu bagi dunia ini.</p>
+
+      <p>Dengan cinta yang tak terhingga dan hormat yang sedalam-dalamnya,</p>
+    </div>
+    <div class="letter-sign">Fikri ❤️</div>
+  </div>
+</div>
+
+<!-- PUISI -->
+<div class="section">
+  <p class="section-eyebrow">✦ Untaian Puisi</p>
+  <h2 class="section-title">Puisi untuk<br/>Bu AI</h2>
+  <div class="poem-box" id="poem-box">
+    <!-- Injected by JS -->
+  </div>
+</div>
+
+<!-- INTERAKTIF WISH -->
+<div class="wish-zone">
+  <p class="section-eyebrow" style="margin-bottom:1rem;">✦ Kirim Doa & Harapan</p>
+  <h2 class="section-title" style="text-align:center;margin-bottom:2rem;">
+    Tekan untuk Mengirimkan<br/>Doa Terbaik Anda
+  </h2>
+  <button class="wish-btn" id="wish-btn">💖 Kirim Doa untuk Bu AI</button>
+  <div class="wish-display">
+    <p class="wish-text" id="wish-text"></p>
+  </div>
+</div>
+
+<!-- BIG QUOTE 3 -->
+<div class="big-quote">
+  <p>"Di antara semua orang yang pernah melintas dalam hidup Fikri, 
+  gurulah yang meninggalkan jejak paling dalam — bukan karena ilmu yang diajarkan, 
+  melainkan karena ketulusan yang ditanamkan."</p>
+  <cite>— Fikri, yang selalu merindukanmu</cite>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-heart">💝</div>
+  <div class="footer-name">Bu AI</div>
+  <p style="font-family:'Playfair Display',serif; font-style:italic; color:rgba(253,246,236,0.6); margin:0.5rem 0 1.5rem; font-size:1.05rem;">
+    "Guru terbaik bukan yang membuat murid bergantung padanya,<br/>
+    melainkan yang membuat murid mampu berdiri sendiri."
+  </p>
+  <p class="footer-small">✦ DIBUAT DENGAN CINTA & RASA HORMAT YANG TAK TERHINGGA ✦</p>
+</footer>
